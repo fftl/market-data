@@ -1,6 +1,6 @@
 # MarketData 2.0 — 서울 상가 데이터 DB 운영 프로젝트
 
-> **상태: 진행 중 (1단계)** · 이 문서는 단계가 끝날 때마다 갱신합니다.
+> **상태: 진행 중 (1단계 완료, 2단계 준비)** · 이 문서는 단계가 끝날 때마다 갱신합니다.
 > 이전 버전(웹 서비스: Vue + FastAPI + MySQL)은 [`v1-web`](https://github.com/fftl/project_MarketData/tree/v1-web) 태그에 보존되어 있습니다.
 
 ## 한 줄 소개
@@ -43,7 +43,7 @@ v1은 "인덱스 유무에 따른 실행계획·실행시간 비교" 웹 서비�
 | 단계 | 내용 | 상태 |
 |---|---|---|
 | 0. 정리 | v1 웹 코드 태그 보존 후 제거, 새 폴더 구조, README 초안 | ✅ 완료 |
-| 1. DB 구축 | PostgreSQL 18 기동, 역할 3종(관리자·적재·읽기 전용) 권한 설계, 주요 설정값 기록 → [`docs/db-setup.md`](docs/db-setup.md) | 🔧 진행 중 |
+| 1. DB 구축 | PostgreSQL 18 기동, 역할 3종(관리자·적재·읽기 전용) 권한 설계, 주요 설정값 기록 → [`docs/db-setup.md`](docs/db-setup.md) | ✅ 완료 |
 | 2. 프로파일링·모델링 | 누락·중복·코드값 점검, ERD, DDL | ⏳ 예정 |
 | 3. 적재 | Parquet 보관 → 스테이징 → 운영 스키마, INSERT vs COPY 속도 비교 | ⏳ 예정 |
 | 4. 인덱스·튜닝 실험 | 쿼리 시나리오별 인덱스 비교, `EXPLAIN (ANALYZE, BUFFERS)` | ⏳ 예정 |

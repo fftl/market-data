@@ -98,9 +98,22 @@ bash ops/verify-roles.sh   # 레포 루트에서 실행. 마지막 줄에 PASS/F
 | 권한 없는 새 역할로 접속 | 거부 | `User does not have CONNECT privilege` |
 | 컨테이너 재생성 후 데이터 유지 | 유지 | 유지 |
 
-### 서버 fftl-arm (ARM64)
+### 서버 fftl-arm (2026-12-13, PostgreSQL 18.7, aarch64) — PASS 10 / FAIL 0
 
-서버에서 스크립트를 실행한 뒤 결과를 기록한다.
+| 확인 항목 | 결과 |
+|---|---|
+| 컨테이너 상태 | `Up (healthy)`, 포트 `127.0.0.1:5433->5432` |
+| owner: core·staging 테이블 생성 | 성공 |
+| loader: core INSERT, staging TRUNCATE | 성공 |
+| loader: CREATE TABLE | `permission denied for schema core` |
+| reader: core SELECT (기본 권한 적용) | 성공 |
+| reader: staging SELECT, INSERT | `permission denied for table` |
+| reader: public 스키마 CREATE | `permission denied for schema public` |
+| reader: 30초 초과 쿼리 | `canceling statement due to statement timeout` |
+| owner: pg_stat_statements 조회 | 성공 |
+| 적용된 설정 | `shared_buffers=1GB`, `work_mem=16MB`, `max_connections=50`, `data_checksums=on` |
+
+로컬(x86_64)과 서버(ARM64)에서 같은 스크립트가 같은 결과를 냈다.
 
 ## 6. 접속 방법
 
