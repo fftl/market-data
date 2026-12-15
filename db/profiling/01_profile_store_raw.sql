@@ -45,7 +45,7 @@ ORDER BY array_position(ARRAY[
 \echo '=== [3] 형식 위반 건수 (값이 있는 행 중 예상 형식과 다른 것) ==='
 SELECT rule, expected, violations
 FROM (
-  SELECT 1 o, 'store_id'        rule, 'MA + 숫자 18자리'  expected, count(*) FILTER (WHERE store_id        !~ '^MA[0-9]{18}$') violations FROM staging.store_raw WHERE store_id <> ''
+  SELECT 1 o, 'store_id'        rule, 'MA+숫자10+(숫자|A)+숫자7' expected, count(*) FILTER (WHERE store_id !~ '^MA[0-9]{10}[0-9A][0-9]{7}$') violations FROM staging.store_raw WHERE store_id <> ''
   UNION ALL SELECT 2, 'ind_l_code',      '영문1 + 숫자1',     count(*) FILTER (WHERE ind_l_code      !~ '^[A-Z][0-9]$')      FROM staging.store_raw WHERE ind_l_code <> ''
   UNION ALL SELECT 3, 'ind_m_code',      '영문1 + 숫자3',     count(*) FILTER (WHERE ind_m_code      !~ '^[A-Z][0-9]{3}$')   FROM staging.store_raw WHERE ind_m_code <> ''
   UNION ALL SELECT 4, 'ind_s_code',      '영문1 + 숫자5',     count(*) FILTER (WHERE ind_s_code      !~ '^[A-Z][0-9]{5}$')   FROM staging.store_raw WHERE ind_s_code <> ''
