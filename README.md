@@ -1,7 +1,7 @@
 # MarketData 2.0 — 서울 상가 데이터 DB 운영 프로젝트
 
 > **상태: 진행 중 (1단계 완료, 2단계 준비)** · 이 문서는 단계가 끝날 때마다 갱신합니다.
-> 이전 버전(웹 서비스: Vue + FastAPI + MySQL)은 [`v1-web`](https://github.com/fftl/project_MarketData/tree/v1-web) 태그에 보존되어 있습니다.
+> 이전 버전(웹 서비스: Vue + FastAPI + MySQL)은 [`v1-web`](https://github.com/fftl/market-data/tree/v1-web) 태그에 보존되어 있습니다.
 
 ## 한 줄 소개
 
